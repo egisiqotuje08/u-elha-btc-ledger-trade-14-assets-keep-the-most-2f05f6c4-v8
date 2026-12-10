@@ -5,13 +5,14 @@
 | Angka | Nilai |
 |---|---|
 | W/T/L gabungan | **310W/95T/47L** (BT 0.791) |
-| Mean Δ | **+0.01007** |
+| Mean Δ | **+0.01019** |
 | Worst Δ | **−0.0280** (p2-dec2-bb8) |
 
 Per suite: legacy+pert 59W/20T/11L BT 0.767 +0.00529; fresh 61W/20T/13L
 BT 0.755 +0.01068; OOS 58W/11T/5L BT 0.858 +0.01212; final-validation
-51W/15T/6L BT 0.813 +0.01053; mega confirmation (untouched) 81W/29T/12L
-BT 0.783 +0.01205. P10 score improves in all five suites.
+51W/15T/6L BT 0.813 +0.01053; mega confirmation (91 new paths + 31 repeats)
+81W/29T/12L BT 0.783 +0.01205. Deduplicated to 421 unique paths:
+292W/86T/43L, BT 0.7957, +0.00997. P10 score improves in all five suites.
 
 ## Quad Control
 
@@ -23,8 +24,10 @@ BT 0.783 +0.01205. P10 score improves in all five suites.
    and caught a timestamp artifact in the first measurement round (six
    legacy windows overlapped the practice range; suite timestamps in 2027
    also fired the insurance trigger early). All suites were re-scored at
-   true final-window timestamps and the candidate re-tuned; the recheck
-   was then repeated on the final candidate (RECHECK-V8.md).
+   true final-window timestamps and the candidate re-tuned; a second
+   independent recheck of the final candidate confirmed every claim
+   (452/452 bot≡engine including trades and drawdown; combined mean Δ
+   corrected to +0.01019; mega suite's 31 repeated paths disclosed).
 3. **CROSSCHECK** — live board: 57 entries share the dev optimum
    (score 1429528558583, final 1437163458941); tie-break is final BTC then
    receipt time, not bytes; 21 prize-eligible. V8 keeps the identical dev

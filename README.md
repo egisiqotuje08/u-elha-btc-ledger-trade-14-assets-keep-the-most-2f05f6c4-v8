@@ -14,7 +14,7 @@ make.fun competition `u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4`
 - Causal final-window engine V8: volatility-capped exposure, guarded fast
   momentum exit, and partial drawdown de-risking. See STRATEGY.md and GATE.md.
 - Gate vs V7 on 452 exact-ledger windows at true final-window timestamps:
-  **310W/95T/47L** (BT 0.791), mean Δ +0.01007, worst Δ −0.0280.
+  **310W/95T/47L** (BT 0.791), mean Δ +0.01019, worst Δ −0.0280.
 
 Run: `node main.ts` — reads candle JSON lines on stdin, writes one
 decision JSON per line on stdout.

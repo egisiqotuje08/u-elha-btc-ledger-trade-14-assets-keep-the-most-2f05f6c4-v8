@@ -61,8 +61,12 @@ eligibility-insurance trigger behaves exactly as it will in grading.
 | Fresh sliding/perturbation/adversarial | 94 | 61W/20T/13L | 0.755 | +0.01068 | −0.0280 |
 | Out-of-sample (disjoint offsets/seeds) | 74 | 58W/11T/5L | 0.858 | +0.01212 | −0.0089 |
 | Final validation | 72 | 51W/15T/6L | 0.813 | +0.01053 | −0.0071 |
-| Mega confirmation (untouched until verdict) | 122 | 81W/29T/12L | 0.783 | +0.01205 | −0.0253 |
-| **Combined** | **452** | **310W/95T/47L** | **0.791** | **+0.01007** | **−0.0280** |
+| Mega confirmation (91 new paths + 31 repeats) | 122 | 81W/29T/12L | 0.783 | +0.01205 | −0.0253 |
+| **Combined** | **452** | **310W/95T/47L** | **0.791** | **+0.01019** | **−0.0280** |
+
+Deduplicated to 421 unique price paths (31 mega windows repeat paths from
+the tuned suites): 292W/86T/43L, BT 0.7957, mean Δ +0.00997, worst −0.0280.
+The 91 genuinely new mega paths alone: 63W/20T/8L, BT 0.8022, +0.01168.
 
 Suite construction: sliding real 288-step windows over 30 Nov–10 Dec DEX
 recordings of the competition pools (ETH/SOL/RAY vs BTC), joint and

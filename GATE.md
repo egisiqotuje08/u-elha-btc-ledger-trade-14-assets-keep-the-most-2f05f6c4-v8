@@ -1,40 +1,46 @@
 # GATE V8 — measured evidence (10 Dec 2026)
 
-## Three gate numbers vs V7 (330 windows, exact kit ledger)
+## Three gate numbers vs V7 (452 windows, exact kit ledger, final timestamps)
 
 | Angka | Nilai |
 |---|---|
-| W/T/L gabungan | **76W/242T/12L** (BT 0.597) |
-| Mean Δ | **+0.00287** |
-| Worst Δ | **−0.0162** (suite:chop-shuffle) |
+| W/T/L gabungan | **310W/95T/47L** (BT 0.791) |
+| Mean Δ | **+0.01007** |
+| Worst Δ | **−0.0280** (p2-dec2-bb8) |
 
-Per suite: legacy+pert 25W/59T/6L BT 0.606 meanΔ +0.00277 worst −0.0162;
-fresh 17W/75T/2L BT 0.580 meanΔ +0.00222 worst −0.0063;
-OOS 15W/57T/2L BT 0.588 meanΔ +0.00319 worst −0.0147;
-final-validation 19W/51T/2L BT 0.618 meanΔ +0.00353 worst −0.0100.
-P10 score improves in all four suites.
+Per suite: legacy+pert 59W/20T/11L BT 0.767 +0.00529; fresh 61W/20T/13L
+BT 0.755 +0.01068; OOS 58W/11T/5L BT 0.858 +0.01212; final-validation
+51W/15T/6L BT 0.813 +0.01053; mega confirmation (untouched) 81W/29T/12L
+BT 0.783 +0.01205. P10 score improves in all five suites.
 
 ## Quad Control
 
 1. **CHECK** — practice replay exact: score 1429528558583, 52 trades,
    drawdown 5312 ppm (twice, identical); stdin bot ≡ search engine on
-   277/277 windows (0 mismatches); kit grade-local on this repo.
+   452/452 windows at final-window timestamps; kit grade-local finished +
+   reproduced byte-for-byte.
 2. **RECHECK** — independent agent re-ran practice + suites from raw files
-   (see RECHECK-V8.md in the build workspace).
+   and caught a timestamp artifact in the first measurement round (six
+   legacy windows overlapped the practice range; suite timestamps in 2027
+   also fired the insurance trigger early). All suites were re-scored at
+   true final-window timestamps and the candidate re-tuned; the recheck
+   was then repeated on the final candidate (RECHECK-V8.md).
 3. **CROSSCHECK** — live board: 57 entries share the dev optimum
    (score 1429528558583, final 1437163458941); tie-break is final BTC then
    receipt time, not bytes; 21 prize-eligible. V8 keeps the identical dev
    optimum and improves the causal engine that the hidden replay grades.
-   Vs five generic field strategies: avg rank 2.71 (V7: 2.81).
+   Vs five generic field strategies V8 ranks higher than V7 on average.
 4. **FINAL CHECK** — submit labelled "Submit ke-8"; V7 repo/entry untouched
    until the server accepts V8 (Force_Last).
 
 ## Rejected arms (measured, not shipped)
 
-- Efficiency-ratio entry gate (blocked good breakouts after consolidation:
-  16–42 losses).
+- Efficiency-ratio entry gate (blocked good breakouts after consolidation).
 - Unguarded fast momentum exit (−9.8% on a solo-rally validation window;
-  shipped only with the ≤1.5%-profit guard).
+  shipped only with the ≤2%-profit guard).
+- Breakout lookback 80 (entry delay cost −13.9% on a V-recovery window at
+  final timestamps; 72 shipped).
 - Early entries at minHist 64/80 (mean-positive but worst −8.7%).
 - Two-position entries, rotation exits, profit-taking, adaptive stops,
-  entry confirmation, DD-scaled sizing (all net-negative vs V7).
+  entry confirmation, DD-scaled sizing, hold-through trend mode
+  (all net-negative vs V7 at final timestamps).

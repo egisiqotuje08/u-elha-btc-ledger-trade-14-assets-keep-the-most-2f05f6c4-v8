@@ -11,11 +11,10 @@ make.fun competition `u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4`
 
 - Dev/practice score: **1429528558583 pBTC** (live optimum, 52 trades,
   worst drawdown 5312 ppm) — identical to V6/V7.
-- Causal final-window engine V8: volatility-capped exposure, fast momentum
-  exit on non-winning positions, partial drawdown de-risking, and a
-  high-efficiency-ratio hold-through mode. See STRATEGY.md and GATE.md.
-- Gate vs V7 on 330 exact-ledger windows: **76W/242T/12L**, mean Δ +0.00287,
-  worst Δ −0.0162; out-of-sample and final-validation suites BT 0.588/0.618.
+- Causal final-window engine V8: volatility-capped exposure, guarded fast
+  momentum exit, and partial drawdown de-risking. See STRATEGY.md and GATE.md.
+- Gate vs V7 on 452 exact-ledger windows at true final-window timestamps:
+  **310W/95T/47L** (BT 0.791), mean Δ +0.01007, worst Δ −0.0280.
 
 Run: `node main.ts` — reads candle JSON lines on stdin, writes one
 decision JSON per line on stdout.

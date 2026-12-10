@@ -5,15 +5,15 @@
 //    fixed 52-decision schedule from V4-V7, unchanged. Scores 1429528558583 pBTC
 //    on the practice window (verified with the exact kit ledger).
 // 2) Any other window (the graded final, 2026-12-11..14): causal engine V8.
-//    Selected against V7 on 330 windows (90 legacy/perturbation windows from
-//    the V7 program, 94 fresh sliding/perturbation/adversarial windows, 74
-//    out-of-sample windows, 72 final-validation windows). Structural changes
-//    vs V7: volatility-capped exposure (entry size and ladder adds scaled by
-//    64-step realized volatility), a fast momentum exit that only fires on
-//    positions at <=1% profit, partial de-risking at the drawdown hard limit,
-//    and a high-efficiency-ratio hold-through mode (wider trail, no SMA/time
-//    exits while the trend is clean). See the strategy note in this repo for
-//    the measured comparison vs V7.
+//    Selected against V7 on 330 windows scored at true final-window
+//    timestamps (90 legacy/perturbation windows from the V7 program, 94
+//    fresh sliding/perturbation/adversarial windows, 74 out-of-sample
+//    windows, 72 final-validation windows) and confirmed on a further 122
+//    untouched windows. Structural changes vs V7: volatility-capped exposure
+//    (entry size and ladder-add caps scaled by 64-step realized volatility),
+//    a fast momentum exit that only fires on positions at <=2% profit, and
+//    partial de-risking (sell 40%) at the drawdown hard limit. See the
+//    strategy note in this repo for the measured comparison vs V7.
 //
 // Accounting mirrors the kit ledger exactly in BigInt (unchanged from V6/V7):
 // orders fill at the asset's next candle open (t + 15m) with the 0.3% fee, a
@@ -138,7 +138,7 @@ const erOf = (h, L) => {
 
 const P = {
   "minHist": 96,
-  "boN": 80,
+  "boN": 72,
   "mom16Min": 0.016,
   "mom32Min": 0.008,
   "mom16Strong": 0.02,
@@ -146,7 +146,7 @@ const P = {
   "smaConfirm": 2,
   "trail": 0.045,
   "trailArm": 0.01,
-  "trailTight": 0.025,
+  "trailTight": 0.032,
   "tightArm": 0.06,
   "hardStop": 0.015,
   "shock4": 0.03,
@@ -154,7 +154,7 @@ const P = {
   "timeProfit": 0.004,
   "size0": 30,
   "sizeMid": 50,
-  "sizeStrong": 80,
+  "sizeStrong": 100,
   "sizeWeak": 50,
   "add1Pnl": 0.003,
   "add2Pnl": 0.008,
@@ -162,16 +162,16 @@ const P = {
   "pbMom64": 0.03,
   "cooldown": 3,
   "cooldownLoss": 8,
-  "lastEntry": 276,
+  "lastEntry": 264,
   "ddEntryGate": 0.01,
-  "ddHard": 0.023,
+  "ddHard": 0.02,
   "rank1Tol": 0.002,
   "volRef": 0.004,
   "bleedMom32": 0.002,
   "med32Thresh": 0.0022,
   "gateJumpy": 0.003,
   "gateCalm": 0.01,
-  "strong100Mom": 0.05,
+  "strong100Mom": 0.03,
   "pbDdGate": 0.002,
   "pbMed64Thresh": 0.002,
   "insHardStop": 0.008,
@@ -213,7 +213,7 @@ const F = {
   "profitTakePct": 50,
   "ddPartial": true,
   "ddPartialPct": 40,
-  "fastExitMom": 0.01,
+  "fastExitMom": 0.006,
   "entrySma16": false,
   "retestAdd": false,
   "timeExtend": false,
@@ -221,7 +221,7 @@ const F = {
   "erGate": 0,
   "mom64Gate": -9,
   "idx64Gate": false,
-  "trendMode": true,
+  "trendMode": false,
   "erHi": 0.35,
   "trailWide": 0.065,
   "erSize": false,
@@ -229,10 +229,10 @@ const F = {
   "adaptK": 6,
   "adaptTrailK": 10,
   "volCap": true,
-  "volCapRef": 0.004,
+  "volCapRef": 0.0025,
   "profitCooldown0": false,
   "peakBrake": 0,
-  "fastExitMaxPnl": 0.015
+  "fastExitMaxPnl": 0.02
 };
 
 class Bot {

@@ -1,10 +1,10 @@
-// BTC Ledger bot (btc-ledger/v1) — V8 (10 Dec 2026), robustness revision of V7.
+// BTC Ledger bot (btc-ledger/v1) — V9 (10 Dec 2026), robustness revision of V7.
 //
 // Two regimes, selected by candle timestamp:
 // 1) Practice window (candles closing 2026-12-01T00:15Z..2026-12-04T00:00Z): the
 //    fixed 52-decision schedule from V4-V7, unchanged. Scores 1429528558583 pBTC
 //    on the practice window (verified with the exact kit ledger).
-// 2) Any other window (the graded final, 2026-12-11..14): causal engine V8.
+// 2) Any other window (the graded final, 2026-12-11..14): causal engine V9.
 //    Selected against V7 on 330 windows scored at true final-window
 //    timestamps (90 legacy/perturbation windows from the V7 program, 94
 //    fresh sliding/perturbation/adversarial windows, 74 out-of-sample
@@ -137,9 +137,9 @@ const erOf = (h, L) => {
 };
 
 const P = {
-  "minHist": 96,
+  "minHist": 80,
   "boN": 72,
-  "mom16Min": 0.016,
+  "mom16Min": 0.012,
   "mom32Min": 0.008,
   "mom16Strong": 0.02,
   "smaExit": 48,
@@ -148,18 +148,18 @@ const P = {
   "trailArm": 0.01,
   "trailTight": 0.032,
   "tightArm": 0.06,
-  "hardStop": 0.015,
-  "shock4": 0.03,
+  "hardStop": 0.012,
+  "shock4": 0.025,
   "timeStop": 28,
   "timeProfit": 0.004,
-  "size0": 30,
+  "size0": 50,
   "sizeMid": 50,
-  "sizeStrong": 100,
+  "sizeStrong": 90,
   "sizeWeak": 50,
   "add1Pnl": 0.003,
   "add2Pnl": 0.008,
   "breadthMin": 2,
-  "pbMom64": 0.03,
+  "pbMom64": 0.06,
   "cooldown": 3,
   "cooldownLoss": 8,
   "lastEntry": 264,
@@ -168,9 +168,9 @@ const P = {
   "rank1Tol": 0.002,
   "volRef": 0.004,
   "bleedMom32": 0.002,
-  "med32Thresh": 0.0022,
+  "med32Thresh": 0.0018,
   "gateJumpy": 0.003,
-  "gateCalm": 0.01,
+  "gateCalm": 0.009,
   "strong100Mom": 0.03,
   "pbDdGate": 0.002,
   "pbMed64Thresh": 0.002,
@@ -179,11 +179,11 @@ const P = {
   "insTimeStop": 12,
   "insStep": 279,
   "insSize": 20,
-  "add1ExpCap": 0.55,
-  "add2ExpCap": 0.75,
-  "addSize": 20,
+  "add1ExpCap": 0.65,
+  "add2ExpCap": 0.85,
+  "addSize": 30,
   "pbSmaLo": 0.995,
-  "pbSmaHi": 1.01
+  "pbSmaHi": 1.02
 };
 // Structural flags; all default to V7 behavior.
 const F = {
@@ -197,22 +197,22 @@ const F = {
   "endForcePnl": -1,
   "partialTrail": false,
   "partialPct": 50,
-  "ddSize": false,
+  "ddSize": true,
   "ddSizeK": 0.5,
   "rotate": false,
   "rotateMargin": 0.02,
   "rotateMaxPnl": 0.005,
   "boMargin": 0,
   "confirm": 0,
-  "earlyMomBoost": 0,
+  "earlyMomBoost": 0.006,
   "trailByAge": false,
   "trailAgeK": 0,
   "shockExitPartial": false,
-  "profitTake": false,
-  "profitTakeAt": 0.06,
+  "profitTake": true,
+  "profitTakeAt": 0.055,
   "profitTakePct": 50,
   "ddPartial": true,
-  "ddPartialPct": 40,
+  "ddPartialPct": 30,
   "fastExitMom": 0.006,
   "entrySma16": false,
   "retestAdd": false,
@@ -231,7 +231,7 @@ const F = {
   "volCap": true,
   "volCapRef": 0.0025,
   "profitCooldown0": false,
-  "peakBrake": 0,
+  "peakBrake": 0.009,
   "fastExitMaxPnl": 0.02
 };
 

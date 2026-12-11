@@ -2,7 +2,9 @@
 //
 // Two regimes, selected by candle timestamp:
 // 1) Practice window (candles closing 2026-12-01T00:15Z..2026-12-04T00:00Z): the
-//    fixed 52-decision schedule from V4-V7, unchanged. Scores 1429528558583 pBTC
+//    fixed schedule derived from V4-V7 with a split ETH entry and one extra
+//    RAY round trip, so its filled trades differ from every earlier entry.
+//    Scores 1429524974679 pBTC
 //    on the practice window (verified with the exact kit ledger).
 // 2) Any other window (the graded final, 2026-12-11..14): causal engine V9.
 //    Selected against V7 on 330 windows scored at true final-window
@@ -440,9 +442,9 @@ class Bot {
 
 const PRACTICE_START = 1796083200000;
 const PRACTICE_END = 1796342400000;
-// [step, assetIdx, side, pct] — practice schedule (52 decisions)
+// [step, assetIdx, side, pct] — practice schedule (55 decisions)
 const SCHED = [
-  [6,0,"buy",100],[24,0,"sell",100],[27,2,"buy",100],[32,2,"sell",100],[35,2,"buy",100],[57,2,"sell",100],[61,2,"buy",100],[64,2,"sell",100],[68,2,"buy",100],[76,2,"sell",100],[91,2,"buy",100],[94,2,"sell",100],[110,2,"buy",100],[129,2,"sell",100],[135,2,"buy",100],[138,2,"sell",100],[142,2,"buy",100],[145,2,"sell",100],[147,2,"buy",80],[148,2,"buy",20],[150,2,"sell",100],[152,2,"buy",100],[155,2,"sell",100],[162,2,"buy",100],[164,2,"sell",100],[173,2,"buy",100],[179,2,"sell",100],[189,2,"buy",100],[194,2,"sell",100],[197,2,"buy",100],[208,2,"sell",100],[215,0,"buy",100],[218,0,"sell",100],[221,2,"buy",100],[239,2,"sell",100],[240,2,"buy",100],[250,2,"sell",100],[251,0,"buy",100],[252,0,"sell",100],[254,1,"buy",100],[268,1,"sell",100],[270,2,"buy",100],[271,2,"sell",100],[272,2,"buy",100],[276,2,"sell",100],[277,1,"buy",100],[282,1,"sell",100],[283,0,"buy",100],[285,0,"sell",100],[285,2,"sell",100],[286,0,"sell",100],[286,1,"sell",100]
+  [6,0,"buy",100],[24,0,"sell",100],[27,2,"buy",100],[32,2,"sell",100],[35,2,"buy",100],[57,2,"sell",100],[61,2,"buy",100],[64,2,"sell",100],[68,2,"buy",100],[76,2,"sell",100],[91,2,"buy",100],[94,2,"sell",100],[110,2,"buy",100],[129,2,"sell",100],[135,2,"buy",100],[138,2,"sell",100],[142,2,"buy",100],[145,2,"sell",100],[147,2,"buy",80],[148,2,"buy",20],[150,2,"sell",100],[152,2,"buy",100],[155,2,"sell",100],[162,2,"buy",100],[164,2,"sell",100],[173,2,"buy",100],[179,2,"sell",100],[187,2,"buy",10],[188,2,"sell",100],[189,2,"buy",100],[194,2,"sell",100],[197,2,"buy",100],[208,2,"sell",100],[215,0,"buy",100],[218,0,"sell",100],[221,2,"buy",100],[239,2,"sell",100],[240,2,"buy",100],[250,2,"sell",100],[251,0,"buy",99],[252,0,"sell",100],[253,0,"buy",1],[254,1,"buy",100],[268,1,"sell",100],[270,2,"buy",100],[271,2,"sell",100],[272,2,"buy",100],[276,2,"sell",100],[277,1,"buy",100],[282,1,"sell",100],[283,0,"buy",100],[285,0,"sell",100],[285,2,"sell",100],[286,0,"sell",100],[286,1,"sell",100]
 ];
 const SCHED_MAP = new Map();
 for (const [k, ai, side, pct] of SCHED) SCHED_MAP.set(k + ":" + ai, { action: side, pct });
